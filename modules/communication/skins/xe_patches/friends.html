@@ -1,0 +1,67 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->cmd_view_friend }
+<include target="./common_header.html" />
+<load target="filter/delete_friend_group.xml" />
+<load target="filter/move_friend.xml" />
+
+<div class="xpc-bar">
+	<form action="./" method="get" class="xpm-inline" onsubmit="doJumpFriendGroup(); return false;">
+		<label for="jumpMenu">보기</label>
+		<select name="jumpMenu" id="jumpMenu">
+			<option value="">{$lang->default_friend_group}</option>
+			<option loop="$friend_group_list => $key, $val" value="{$val->friend_group_srl}" selected="selected"|cond="$val->friend_group_srl == $friend_group_srl">{$val->title}</option>
+		</select>
+		<input type="submit" class="xpm-btn" value="{$lang->cmd_move}" />
+	</form>
+	<div class="xpm-inline">
+		<label class="xpm-sr" for="friend_group_list">{$lang->friend_group}</label>
+		<select name="friend_group_list" id="friend_group_list" cond="$friend_group_list">
+			<option loop="$friend_group_list => $key, $val" value="{$val->friend_group_srl}" selected="selected"|cond="$val->friend_group_srl == $friend_group_srl">{$val->title}</option>
+		</select>
+		<button cond="$friend_group_list" type="button" class="xpm-btn" onclick="doRenameFriendGroup(); return false;">이름 바꾸기</button>
+		<button cond="$friend_group_list" type="button" class="xpm-btn xpm-btn--danger" onclick="doDeleteFriendGroup(); return false;">그룹 {$lang->cmd_delete}</button>
+		<a href="{getUrl('', 'module', 'communication', 'act', 'dispCommunicationAddFriendGroup')}" class="xpm-btn" onclick="popopen(this.href); return false;">{$lang->cmd_add_friend_group}</a>
+	</div>
+</div>
+
+<form ruleset="deleteCheckedFriend" id="fo_friend_list" action="./" method="post" class="xpm-form" cond="$friend_list">
+	<input type="hidden" name="module" value="communication" />
+	<input type="hidden" name="act" value="procCommunicationDeleteFriend" />
+	<input type="hidden" name="xe_validator_id" value="modules/communication/skins/xe_patches/friends" />
+	<table class="xpm-list xpc-list">
+		<caption>친구 {number_format((int)$total_count)}명</caption>
+		<thead>
+			<tr>
+				<th scope="col">{$lang->nick_name}</th>
+				<th scope="col">{$lang->friend_group}</th>
+				<th scope="col">{$lang->regdate}</th>
+				<th scope="col" class="c-check"><input type="checkbox" aria-label="모두 선택" onclick="XE.checkboxToggleAll('friend_srl_list[]', { wrap: 'fo_friend_list' })" /></th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr loop="$friend_list => $no, $val">
+				<td class="c-title"><a href="#popup_menu_area" class="member_{$val->target_srl}" onclick="return false">{$val->nick_name}</a></td>
+				<td>{$val->group_title}</td>
+				<td class="c-num">{zdate($val->regdate, 'Y.m.d')}</td>
+				<td class="c-check"><input type="checkbox" name="friend_srl_list[]" value="{$val->friend_srl}" aria-label="{$val->nick_name} 선택" /></td>
+			</tr>
+		</tbody>
+	</table>
+	<div class="xpc-foot">
+		<div class="xpm-inline __submit_group">
+			<label class="xpm-sr" for="xpc-target-group">옮길 그룹</label>
+			<select name="target_friend_group_srl" id="xpc-target-group" cond="$friend_group_list">
+				<option loop="$friend_group_list => $key, $val" value="{$val->friend_group_srl}">{$val->title}</option>
+			</select>
+			<button cond="$friend_group_list" type="submit" name="act" class="xpm-btn" value="procCommunicationMoveFriend">선택한 친구 옮기기</button>
+			<button type="submit" name="act" class="xpm-btn xpm-btn--danger" value="procCommunicationDeleteFriend">선택한 친구 {$lang->cmd_delete}</button>
+		</div>
+		<include target="./_pages.html" />
+	</div>
+</form>
+<p class="xpm-empty" cond="!$friend_list">아직 친구가 없습니다. 글쓴이 이름을 누르면 나오는 메뉴에서 친구로 추가할 수 있습니다.</p>
+<form action="./" method="get" id="for_delete_group">
+	<input type="hidden" name="friend_group_srl" value="" />
+	<input type="hidden" name="xe_validator_id" value="modules/communication/skins/xe_patches/friends" />
+</form>
+<include target="./common_footer.html" />

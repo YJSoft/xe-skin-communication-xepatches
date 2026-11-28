@@ -1,0 +1,9 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Cobalt (inherits layouts/xe_patches) · screen: popup frame for send message, add friend, new message · states: full · signature: the same field and keycap as the account pages, inside XE's popup window · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: H, a popup holds one form and nothing else */
+/* Only loaded inside XE's popup layout (common/tpl/popup_layout.html), where the site layout and its base.css are absent. */
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; }
+.x.popup { width: auto; min-width: min(36rem, 100%); max-width: 44rem; padding: var(--space-lg); background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); }
+.x.popup .xpc-sheet__title { color: var(--color-ink); }
+.xpc--sheet { gap: var(--space-lg); }
+.xpc--sheet .xpm-info > div { grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); }

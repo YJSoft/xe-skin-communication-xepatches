@@ -1,0 +1,68 @@
+/* Hallmark · shape: app screen · genre: modern-minimal · theme: Cobalt (inherits layouts/xe_patches) · screen: message boxes, one message, friends, send sheet · states: empty, error (validator, layout), full · signature: unread messages set in the accent wash the notice ledger pins with · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: H, a mailbox is a list; the box tabs and the one open message carry the order */
+/* Builds on the member skin: buttons, fields, .xpm-list, .xpm-info and the account tabs come from member/skins/xe_patches/css/member.css. */
+.xpc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); min-width: 0; }
+.xpc > * { min-width: 0; }
+
+.xpc-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-lg); }
+.xpc-bar label { font-size: var(--text-sm); color: var(--color-ink-2); }
+.xpc-bar select { width: auto; }
+.xpc-boxes { display: flex; flex-wrap: wrap; gap: var(--space-2xs); margin: 0; padding: var(--space-2xs); list-style: none; border-radius: var(--radius-card); background: var(--color-paper-2); }
+.xpc-boxes a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--space-md); border-radius: var(--radius-input); color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 500; text-decoration: none; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.xpc-boxes a:hover { color: var(--color-ink); background: var(--color-paper-3); }
+.xpc-boxes a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+.xpc-boxes a:active, .xpc-boxlist a:active { transform: translateY(1px); }
+.xpc-boxes a[aria-current="page"] { background: var(--color-paper); color: var(--color-ink); box-shadow: var(--shadow-card); }
+
+/* one open message */
+.xpc-read { display: grid; gap: var(--space-lg); padding: var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); background: var(--color-paper); }
+@supports (corner-shape: bevel) { .xpc-read { border-radius: var(--cut-l) 4px var(--cut-l) 4px; corner-shape: bevel round bevel round; } }
+.xpc-read__head { display: grid; gap: var(--space-sm); padding-bottom: var(--space-md); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.xpm .xpc-read__title { margin: 0; max-width: 40ch; font: var(--display-weight) var(--text-xl)/1.25 var(--font-display); letter-spacing: var(--tracking-display); overflow-wrap: break-word; text-wrap: balance; }
+.xpc-meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); margin: 0; font-size: var(--text-sm); }
+.xpc-meta div { display: flex; gap: var(--space-xs); }
+.xpc-meta dt { color: var(--color-muted); }
+.xpc-meta dd { margin: 0; font-variant-numeric: tabular-nums; }
+.xpc-meta a { text-decoration: none; }
+.xpm .xpc-read__body { max-width: 64rem; color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.75; overflow-wrap: break-word; }
+.xpm .xpc-read__body p { margin: 0 0 1em; max-width: none; color: var(--color-ink); }
+.xpc-read__body > :last-child { margin-bottom: 0; }
+.xpc-read__body img { display: inline-block; max-width: 100%; height: auto; }
+.xpc-read__actions { justify-content: flex-start; }
+.xpc-read__actions .xpm-btn--primary { margin-left: auto; }
+
+/* the list */
+.xpc-list .c-check { width: 1%; }
+.xpc-list .is-unread { background: var(--color-accent-wash); }
+.xpc-list .is-unread .c-title a { color: var(--color-ink); font-weight: 600; }
+.xpc-list [aria-current="page"] { color: var(--color-accent-deep); }
+.xpc-list td a { text-decoration: none; }
+.xpc-new { margin-left: var(--space-xs); padding: 0 var(--space-2xs); border-radius: 4px; background: var(--color-paper); color: var(--color-accent-deep); font-size: var(--text-xs); line-height: 1.6; }
+.xpc-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.xpc-foot select { width: auto; }
+
+/* the box picker the mobile module asks for */
+.xpc-boxlist { margin: 0; padding: 0; list-style: none; border-top: 2px solid var(--color-ink); }
+.xpc-boxlist a { display: flex; align-items: center; min-height: 56px; border-bottom: var(--rule-hair) solid var(--color-rule); font-weight: 500; text-decoration: none; transition: color var(--dur-micro) var(--ease-out); }
+.xpc-boxlist a:hover { color: var(--color-accent-deep); }
+.xpc-boxlist a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -2px; }
+
+/* send sheet (popup on desktop, a page on mobile) */
+.xpm .xpc-sheet__title { margin: 0; font: var(--display-weight) var(--text-xl)/1.25 var(--font-display); letter-spacing: var(--tracking-display); }
+.xpc-editor { min-width: 0; }
+.xpc-quote { max-height: 14rem; overflow-y: auto; padding: var(--space-md) var(--space-lg); border-radius: var(--radius-card); background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-sm); }
+
+@media (max-width: 40rem) {
+	.xpc { gap: var(--space-lg); }
+	.xpc-bar { align-items: stretch; flex-direction: column; }
+	.xpc-boxes { justify-content: stretch; }
+	.xpc-boxes li { flex: 1; }
+	.xpc-boxes a { justify-content: center; width: 100%; min-height: 44px; }
+	.xpc-read { padding: var(--space-lg); }
+	.xpc-read__actions .xpm-btn--primary { margin-left: 0; flex: 1 1 100%; order: -1; }
+	.xpc-foot { flex-direction: column-reverse; align-items: stretch; }
+	.xpc-list .c-check { margin-left: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.xpc *, .xpc *::before, .xpc *::after { transition: none; }
+}

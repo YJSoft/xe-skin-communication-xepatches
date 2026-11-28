@@ -1,0 +1,41 @@
+<config autoescape="on" />
+<!--// Desktop: a popup (XE's popup layout), the editor writes "content".
+     Mobile: inside the site layout ($xpc_inline, set by m.skins/xe_patches/send_message.html), the editor writes "new_content" and the quoted message is appended on submit. -->
+<include target="./_popup.html" />
+<div class="xpm xpc xpc--sheet">
+	<h1 class="xpc-sheet__title" cond="!$xpc_inline">{$lang->cmd_send_message}</h1>
+	{@ $xp_pagehead = $lang->cmd_send_message }
+	<form ruleset="sendMessage" action="./" method="post" class="xpm-form" id="fo_comm" onsubmit="return xpcMergeContents(this);"|cond="$xpc_inline">
+		<input type="hidden" name="module" value="communication" />
+		<input type="hidden" name="act" value="procCommunicationSendMessage" />
+		<input cond="!$xpc_inline" type="hidden" name="is_popup" value="Y" />
+		<input cond="!$xpc_inline" type="hidden" name="content" value="{$source_message->content}" />
+		<block cond="$xpc_inline">
+			<input type="hidden" name="content" value="" />
+			<input type="hidden" name="source_content" value="{$source_message->content}" />
+		</block>
+		<input type="hidden" name="receiver_srl" value="{$receiver_info->member_srl}" />
+		<input type="hidden" name="xe_validator_id" value="modules/communication/skins/xe_patches/send_message" />
+		<dl class="xpm-info">
+			<div>
+				<dt>{$lang->receiver}</dt>
+				<dd><a href="#popup_menu_area" class="member_{$receiver_info->member_srl}" onclick="return false">{$receiver_info->nick_name}</a></dd>
+			</div>
+		</dl>
+		<div class="xpm-field">
+			<label for="message_title">{$lang->title}</label>
+			<input type="text" name="title" id="message_title" value="{$source_message->title}" required maxlength="240" />
+		</div>
+		<div class="xpc-quote xe_content" cond="$xpc_inline && $source_message->content">{$source_message->content|noescape}</div>
+		<div class="xpm-field">
+			<span class="xpm-field__label">{$lang->content}</span>
+			<div class="xpc-editor">{$editor|noescape}</div>
+		</div>
+		<label class="xpm-check"><input type="checkbox" value="Y" name="send_mail" /> {$lang->cmd_send_mail}</label>
+		<div class="xpm-submit">
+			<a cond="$xpc_inline" href="{getUrl('act', 'dispCommunicationMessages', 'receiver_srl', '', 'message_srl', '')}" class="xpm-btn">{$lang->cmd_back}</a>
+			<button cond="!$xpc_inline" type="button" class="xpm-btn" onclick="window.close();">{$lang->cmd_close}</button>
+			<input type="submit" value="{$lang->cmd_send_message}" class="xpm-btn xpm-btn--primary" />
+		</div>
+	</form>
+</div>

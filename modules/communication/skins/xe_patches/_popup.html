@@ -1,0 +1,11 @@
+<config autoescape="on" />
+<!--// Popups (send message, add friend, new message) open in XE's popup layout, not the site layout, so they bring the tokens, fonts and member form styles themselves.
+     On the mobile view these templates sit inside the site layout, which already loaded tokens.css; loading it again would undo base.css breakpoints. -->
+<block cond="!$xpc_inline">
+	{@ Context::addHtmlHeader('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600&family=IBM+Plex+Sans+KR:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">') }
+	<load target="../../../../layouts/xe_patches/css/tokens.css" />
+	<load target="css/popup.css" />
+</block>
+<load target="../../../member/skins/xe_patches/css/member.css" />
+<load target="css/communication.css" />
+<load target="js/communication.js" />

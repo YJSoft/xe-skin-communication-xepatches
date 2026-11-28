@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin version="0.2">
+	<title xml:lang="ko">XE Patches (모바일)</title>
+	<title xml:lang="en">XE Patches (mobile)</title>
+	<description xml:lang="ko">XE Patches 레이아웃에 맞춘 반응형 쪽지·친구 스킨(모바일). 반응형 PC 스킨(skins/xe_patches)을 그대로 불러오며, 쪽지 보내기만 팝업 대신 페이지 안에 띄웁니다.</description>
+	<description xml:lang="en">Responsive message and friend skin for the XE Patches layout. Its header, tabs and form styles come from the member skin (member/skins/xe_patches). The mobile skin includes these files.</description>
+	<version>1.0.0</version>
+	<date>2026-11-28</date>
+	<author email_address="" link="https://github.com/YJSoft/xe-skin-communication-xepatches">
+		<name xml:lang="ko">XE Patches</name>
+		<name xml:lang="en">XE Patches</name>
+	</author>
+	<license link="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</license>
+</skin>

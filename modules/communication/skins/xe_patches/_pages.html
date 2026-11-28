@@ -1,0 +1,9 @@
+<config autoescape="on" />
+<nav cond="$page_navigation && $page_navigation->last_page > 1" aria-label="페이지">
+	<ul class="xpm-pages">
+		<li loop="$page_no = $page_navigation->getNextPage()">
+			<span cond="$page == $page_no" aria-current="page">{$page_no}</span>
+			<a cond="$page != $page_no" href="{getUrl('page', $page_no, 'message_srl', '')}">{$page_no}</a>
+		</li>
+	</ul>
+</nav>

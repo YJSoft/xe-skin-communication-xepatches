@@ -1,0 +1,23 @@
+<config autoescape="on" />
+<!--// the popup XE opens when a new message arrives -->
+<include target="./_popup.html" />
+<div class="xpm xpc xpc--sheet" cond="$message">
+	<h1 class="xpc-sheet__title">{$lang->message_received}</h1>
+	<dl class="xpm-info">
+		<div cond="$message->member_srl != $logged_info->member_srl">
+			<dt>{$lang->sender}</dt>
+			<dd><a href="#popup_menu_area" class="member_{$message->member_srl}" onclick="return false">{$message->nick_name}</a></dd>
+		</div>
+		<div>
+			<dt>{$lang->title}</dt>
+			<dd>{$message->title}</dd>
+		</div>
+	</dl>
+	<div class="xpc-read__body xe_content">{$message->content|noescape}</div>
+	<div class="xpm-submit">
+		<button type="button" class="xpm-btn xpm-btn--danger" onclick="doDeleteMessage('{$message->message_srl}'); return false;">{$lang->cmd_delete}</button>
+		<button type="button" class="xpm-btn" onclick="doStoreMessage('{$message->message_srl}'); return false;">{$lang->cmd_store}</button>
+		<button cond="$message->member_srl != $logged_info->member_srl" type="button" class="xpm-btn xpm-btn--primary" onclick="doSendMessage('{$message->sender_srl}', '{$message->message_srl}'); return false;">{$lang->cmd_reply_message}</button>
+	</div>
+</div>
+<script>var confirm_delete_msg = {json_encode($lang->confirm_delete)|noescape};</script>

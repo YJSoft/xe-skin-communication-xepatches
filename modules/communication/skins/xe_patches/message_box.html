@@ -1,0 +1,8 @@
+<config autoescape="on" />
+<!--// the mobile module's box picker (dispCommunicationMessageBoxList); on wide screens the box tabs on messages.html do this job -->
+{@ $xp_pagehead = $lang->cmd_message_box }
+<include target="./common_header.html" />
+<ul class="xpc-boxlist">
+	<li loop="$lang->message_box => $key, $val"><a href="{getUrl('act', 'dispCommunicationMessages', 'message_type', $key, 'message_srl', '', 'page', '')}">{$val}</a></li>
+</ul>
+<include target="./common_footer.html" />

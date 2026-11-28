@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<skin version="0.2">
+	<title xml:lang="ko">XE Patches</title>
+	<title xml:lang="en">XE Patches</title>
+	<description xml:lang="ko">XE Patches 레이아웃에 맞춘 반응형 쪽지·친구 스킨. 계정 탭과 폼 스타일은 회원 스킨 member/skins/xe_patches 의 common_header.html, common_footer.html, css/member.css 를 그대로 불러 씁니다. 회원 스킨 이름이나 위치를 바꾸면 이 스킨의 common_header.html, common_footer.html, _popup.html 경로도 함께 바꿔야 합니다. 모바일 스킨(m.skins/xe_patches)은 이 파일들을 불러옵니다.</description>
+	<description xml:lang="en">Responsive message and friend skin for the XE Patches layout. Its header, tabs and form styles come from the member skin (member/skins/xe_patches). The mobile skin includes these files.</description>
+	<version>1.0.0</version>
+	<date>2026-11-28</date>
+	<author email_address="" link="https://github.com/YJSoft/xe-skin-communication-xepatches">
+		<name xml:lang="ko">XE Patches</name>
+		<name xml:lang="en">XE Patches</name>
+	</author>
+	<license link="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GPL-2.0-or-later</license>
+</skin>

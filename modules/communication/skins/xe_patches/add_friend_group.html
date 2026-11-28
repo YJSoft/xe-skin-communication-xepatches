@@ -1,0 +1,21 @@
+<config autoescape="on" />
+<include target="./_popup.html" />
+<div class="xpm xpc xpc--sheet">
+	<h1 class="xpc-sheet__title" cond="$friend_group->friend_group_srl">{$lang->cmd_rename_friend_group}</h1>
+	<h1 class="xpc-sheet__title" cond="!$friend_group->friend_group_srl">{$lang->cmd_add_friend_group}</h1>
+	<form ruleset="addFriendGroup" action="./" method="post" class="xpm-form">
+		<input type="hidden" name="module" value="communication" />
+		<input type="hidden" name="act" value="procCommunicationAddFriendGroup" />
+		<input type="hidden" name="friend_group_srl" value="{$friend_group->friend_group_srl}" />
+		<input type="hidden" name="xe_validator_id" value="modules/communication/skins/xe_patches/add_friend_group" />
+		<div class="xpm-field">
+			<label for="title">{$lang->msg_insert_group_name}</label>
+			<input name="title" id="title" type="text" required value="{$friend_group->title}" />
+		</div>
+		<div class="xpm-submit">
+			<button type="button" class="xpm-btn" onclick="window.close();">{$lang->cmd_close}</button>
+			<input cond="$friend_group->friend_group_srl" type="submit" value="{$lang->cmd_modify}" class="xpm-btn xpm-btn--primary" />
+			<input cond="!$friend_group->friend_group_srl" type="submit" value="{$lang->cmd_insert}" class="xpm-btn xpm-btn--primary" />
+		</div>
+	</form>
+</div>

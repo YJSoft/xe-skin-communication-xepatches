@@ -1,0 +1,14 @@
+XE Patches 커뮤니케이션 스킨
+Copyright (C) 2026 XE Patches
+
+이 프로그램은 GNU General Public License 2.0 또는 (선택에 따라) 그 이후 버전에 따라
+배포합니다. 전문은 LICENSE 파일을 참고하세요.
+
+출처
+- filter/*.xml 과 js/communication.js 는 XpressEngine 기본 커뮤니케이션 스킨
+  (modules/communication/skins/default)에서 가져와 수정했습니다. 나머지 화면은 그 구성과
+  XE 액션 연결을 참고해 새로 작성했습니다.
+  XpressEngine, Copyright (C) XEHub, GNU LGPL 2.1. LGPL 2.1 제3조에 따라 이 배포물에서는
+  GPL 2.0 이상으로 배포합니다.
+
+XpressEngine은 (주)엑스이허브의 상표입니다. 이 스킨은 (주)엑스이허브의 공식 배포물이 아닙니다.

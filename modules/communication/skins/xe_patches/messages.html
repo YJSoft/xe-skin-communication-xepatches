@@ -1,0 +1,85 @@
+<config autoescape="on" />
+{@ $xp_pagehead = $lang->message_box[$message_type] }
+<include target="./common_header.html" />
+<load target="filter/delete_checked_message.xml" />
+<load target="filter/update_allow_message.xml" />
+<script>var confirm_delete_msg = {json_encode($lang->confirm_delete)|noescape};</script>
+
+<div class="xpc-bar">
+	<nav aria-label="{$lang->cmd_message_box}">
+		<ul class="xpc-boxes">
+			<li loop="$lang->message_box => $key, $val"><a href="{getUrl('message_type', $key, 'message_srl', '', 'page', '', 'act', 'dispCommunicationMessages')}" aria-current="page"|cond="$key == $message_type">{$val}</a></li>
+		</ul>
+	</nav>
+	<form action="./" method="post" class="xpm-inline xpc-allow">
+		<input type="hidden" name="module" value="communication" />
+		<input type="hidden" name="act" value="procCommunicationUpdateAllowMessage" />
+		<input type="hidden" name="message_type" value="{$message_type}" />
+		<label for="xpc-allow">쪽지 받기</label>
+		<select name="allow_message" id="xpc-allow">
+			<option loop="$lang->allow_message_type => $key, $val" value="{$key}" selected="selected"|cond="$logged_info->allow_message == $key">{$val}</option>
+		</select>
+		<input type="submit" value="{$lang->cmd_save}" class="xpm-btn" />
+	</form>
+</div>
+
+<article class="xpc-read" cond="$message" aria-labelledby="xpc-read-title">
+	<header class="xpc-read__head">
+		<h2 class="xpc-read__title" id="xpc-read-title">{$message->title}</h2>
+		<dl class="xpc-meta">
+			<div cond="$message->nick_name">
+				<dt cond="$message_type == 'S'">{$lang->receiver}</dt>
+				<dt cond="$message_type != 'S'">{$lang->sender}</dt>
+				<dd><a href="#popup_menu_area" class="member_{$message->member_srl ? $message->member_srl : $message->sender_srl}" onclick="return false">{$message->nick_name}</a></dd>
+			</div>
+			<div>
+				<dt>{$lang->regdate}</dt>
+				<dd><time datetime="{zdate($message->regdate, 'Y-m-d\TH:i')}">{zdate($message->regdate, 'Y.m.d H:i')}</time></dd>
+			</div>
+		</dl>
+	</header>
+	<div class="xpc-read__body xe_content">{$message->content|noescape}</div>
+	<div class="xpm-submit xpc-read__actions">
+		<a href="{getUrl('message_srl', '')}" class="xpm-btn">{$lang->cmd_list}</a>
+		<button type="button" class="xpm-btn xpm-btn--danger" onclick="doDeleteMessage('{$message->message_srl}');">{$lang->cmd_delete}</button>
+		<button cond="$message->message_type == 'R'" type="button" class="xpm-btn" onclick="doStoreMessage('{$message->message_srl}');">{$lang->cmd_store}</button>
+		<a cond="$message->message_type != 'S' && $message->sender_srl != $logged_info->member_srl" class="xpm-btn xpm-btn--primary" href="{getUrl('act', 'dispCommunicationSendMessage', 'receiver_srl', $message->sender_srl, 'message_srl', $message->message_srl)}" onclick="doSendMessage('{$message->sender_srl}', '{$message->message_srl}'); return false;">{$lang->cmd_reply_message}</a>
+	</div>
+</article>
+
+<form action="./" method="post" id="fo_message_list" class="xpm-form" cond="$message_list">
+	<input type="hidden" name="module" value="communication" />
+	<input type="hidden" name="act" value="procCommunicationDeleteMessages" />
+	<input type="hidden" name="message_type" value="{$message_type}" />
+	<table class="xpm-list xpc-list">
+		<caption>{number_format((int)$total_count)}통</caption>
+		<thead>
+			<tr>
+				<th scope="col">{$lang->title}</th>
+				<th scope="col" cond="$message_type == 'S'">{$lang->receiver}</th>
+				<th scope="col" cond="$message_type != 'S'">{$lang->sender}</th>
+				<th scope="col">{$lang->regdate}</th>
+				<th scope="col">{$lang->readed_date}</th>
+				<th scope="col" class="c-check"><input type="checkbox" aria-label="모두 선택" onclick="XE.checkboxToggleAll('message_srl_list[]', { wrap: 'fo_message_list' })" /></th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr loop="$message_list => $no, $val" class="is-unread"|cond="$val->readed != 'Y'" class="is-current"|cond="$val->readed == 'Y' && $message && $message->message_srl == $val->message_srl">
+				<td class="c-title">
+					<a href="{getUrl('message_srl', $val->message_srl)}" aria-current="page"|cond="$message && $message->message_srl == $val->message_srl">{$val->title}</a>
+					<span class="xpc-new" cond="$val->readed != 'Y'">안 읽음</span>
+				</td>
+				<td><a href="#popup_menu_area" class="member_{$val->member_srl}" onclick="return false">{$val->nick_name}</a></td>
+				<td class="c-num">{zdate($val->regdate, 'Y.m.d')}</td>
+				<td class="c-num"><block cond="$val->readed == 'Y'">{zdate($val->readed_date, 'Y.m.d H:i')}</block></td>
+				<td class="c-check"><input name="message_srl_list[]" type="checkbox" value="{$val->message_srl}" aria-label="{$val->title} 선택" /></td>
+			</tr>
+		</tbody>
+	</table>
+	<div class="xpc-foot">
+		<input type="submit" class="xpm-btn xpm-btn--danger" value="선택한 쪽지 {$lang->cmd_delete}" />
+		<include target="./_pages.html" />
+	</div>
+</form>
+<p class="xpm-empty" cond="!$message_list">{$lang->message_box[$message_type]}이 비어 있습니다.</p>
+<include target="./common_footer.html" />

@@ -1,0 +1,29 @@
+<config autoescape="on" />
+<include target="./_popup.html" />
+<load target="filter/add_friend.xml" />
+<div class="xpm xpc xpc--sheet">
+	<h1 class="xpc-sheet__title">{$lang->cmd_add_friend}</h1>
+	<form ruleset="addFriend" action="./" method="post" class="xpm-form">
+		<input type="hidden" name="module" value="communication" />
+		<input type="hidden" name="act" value="procCommunicationAddFriend" />
+		<input type="hidden" name="target_srl" value="{$target_info->member_srl}" />
+		<input type="hidden" name="xe_validator_id" value="modules/communication/skins/xe_patches/add_friend" />
+		<dl class="xpm-info">
+			<div><dt>{$lang->nick_name}</dt><dd>{$target_info->nick_name}</dd></div>
+		</dl>
+		<div class="xpm-field">
+			<label for="friend_group_srl">{$lang->friend_group}</label>
+			<div class="xpm-inline">
+				<select name="friend_group_srl" id="friend_group_srl">
+					<option value="">{$lang->default_friend_group}</option>
+					<option loop="$friend_group_list => $key, $val" value="{$val->friend_group_srl}">{$val->title}</option>
+				</select>
+				<a href="{getUrl('act', 'dispCommunicationAddFriendGroup')}" class="xpm-btn" onclick="popopen(this.href); return false;">{$lang->cmd_add_friend_group}</a>
+			</div>
+		</div>
+		<div class="xpm-submit">
+			<button type="button" class="xpm-btn" onclick="window.close();">{$lang->cmd_close}</button>
+			<input type="submit" value="{$lang->cmd_add_friend}" class="xpm-btn xpm-btn--primary" />
+		</div>
+	</form>
+</div>
